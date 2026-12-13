@@ -151,6 +151,8 @@ function showWorld(html) {
   // دنیای درون قاب برای همگام‌سازی از همین کلید استفاده می‌کند و فعالیتِ کاربر را همین‌جا خبر می‌دهد
   window.worldSession = session;
   const frame = byId('world');
+  // تا سندِ تازه بار شود، کسی فکر نکند دنیا آماده است
+  frame.dataset.ready = '0';
   frame.srcdoc = html;
   frame.hidden = false;
   byId('lock').hidden = true;
@@ -188,6 +190,7 @@ async function lockNow() {
   }
   session = null;
   window.worldSession = null;
+  frame.dataset.ready = '0';
   frame.srcdoc = '';
   frame.hidden = true;
   byId('lock').hidden = false;
