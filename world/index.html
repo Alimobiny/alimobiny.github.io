@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>دنیای من</title>
+<style>
+/* صفحهٔ قفل: بی‌هیچ نشانه‌ای از درونِ دنیا؛ فونتِ نصب‌شده یا فونتِ سامانه */
+:root { color-scheme: dark; --bg: #0c1320; --surface: #121b2b; --line: #26344d; --text: #e9f1f7; --muted: #90a6ba; --mint: #70e0bf; --amber: #f0bd73; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif; font-size: 15px; line-height: 1.8; }
+[hidden] { display: none !important; }
+.lock { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+form { width: min(92vw, 370px); display: grid; justify-items: center; gap: 10px; padding: 30px 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); text-align: center; box-shadow: 0 18px 46px rgba(5, 12, 22, .45); }
+h1 { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.5; }
+p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 17px; font-size: 28px; color: var(--mint); background: radial-gradient(circle at 30% 25%, #245a55, #16243a 70%); border: 1px solid var(--line); }
+input[type="password"] { width: 100%; margin-top: 6px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; text-align: center; letter-spacing: 2px; direction: ltr; }
+input[type="password"]:focus-visible, button:focus-visible { outline: 3px solid rgba(112, 224, 191, .55); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+.open { margin-top: 4px; padding: 9px 32px; border: 0; border-radius: 12px; background: var(--mint); color: #0d2a25; font-weight: 700; }
+.open:disabled { opacity: .6; cursor: default; }
+.remember { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12.5px; line-height: 1.7; cursor: pointer; }
+.remember input { flex: 0 0 auto; accent-color: var(--mint); }
+.hint { font-size: 11.5px; line-height: 1.8; text-align: right; }
+.message { min-height: 1.8em; color: var(--amber); }
+.forget { padding: 0; border: 0; background: transparent; color: var(--muted); font-size: 12.5px; text-decoration: underline; text-underline-offset: 4px; }
+.forget:hover { color: var(--text); }
+iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+
+</style>
+</head>
+<body>
+<div class="lock" id="lock">
+  <form id="form" autocomplete="off">
+    <div class="mark" aria-hidden="true">◉</div>
+    <h1>دنیای من</h1>
+    <p>با رمز عبور باز می‌شود.</p>
+    <input type="password" id="pass" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="رمز عبور">
+    <button type="submit" class="open" id="submit">باز کردن</button>
+    <label class="remember"><input type="checkbox" id="remember"> این دستگاه را به خاطر بسپار؛ فقط روی دستگاه امن</label>
+    <p class="hint">بدون به‌خاطرسپردن، این مرورگر در لحظهٔ قفل داده‌ای را که به ابر رفته پاک می‌کند. آنچه به ابر نرسده باشد می‌ماند و هنگامِ قفل به تو خبر می‌دهد.</p>
+    <p class="message" id="message" role="alert"></p>
+    <button type="button" class="forget" id="forget" hidden>این دستگاه رمز را فراموش کند</button>
+  </form>
+</div>
+<iframe id="world" title="دنیای من" hidden></iframe>
+<script src="lock.js"></script>
+</body>
+</html>
