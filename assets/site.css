@@ -90,6 +90,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---- ابزارها ---- */
 .mono-chips li { font-family: var(--mono); direction: ltr; unicode-bidi: isolate; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* واژهٔ زبانِ دیگر و نشانهٔ چسبیده‌اش، مثل گیومه یا نقطه‌ویرگول، با هم در یک خط می‌مانند */
+.nowrap { white-space: nowrap; }
 
 /* ---- چیدمان کلی ---- */
 .wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
@@ -238,7 +240,8 @@ html[lang="en"] .site-nav a { font-size: 14px; }
 .domain-list p { color: var(--muted); font-size: 14.5px; }
 
 /* ---- شبکهٔ پروژه‌ها و کارت‌ها ---- */
-.projects-grid { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+/* کارت‌های یک ردیف هم‌بلند می‌شوند: متنِ بلندتر، پایینِ کارتِ کناری را پایین نمی‌کشد و لبه‌های پایین یک خط می‌شوند؛ درونِ هر کارت متن از بالا می‌نشیند */
+.projects-grid { display: grid; gap: var(--sp-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .domain-block h2 { margin-bottom: var(--sp-5); }
 .card { position: relative; display: flex; flex-direction: column; gap: var(--sp-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; color: var(--text); transition: border-color 150ms ease-out, translate 150ms ease-out, box-shadow 150ms ease-out; }
 .card:hover { border-color: var(--primary); translate: 0 -2px; box-shadow: 0 6px 20px var(--shadow); }
@@ -462,10 +465,24 @@ html[lang="en"] .site-foot { font-size: 13.5px; }
 
 /* ---- آغازِ سایت: انتخابِ زبان ---- */
 .chooser { display: grid; place-items: center; padding-block: clamp(48px, 10vw, 96px); padding-inline: var(--gutter); }
-.chooser-card { display: grid; gap: var(--sp-3); justify-items: center; max-width: 30rem; width: 100%; padding: clamp(32px, 6vw, 48px); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.chooser-card { display: grid; gap: var(--sp-3); justify-items: center; max-width: 40rem; width: 100%; padding: clamp(32px, 6vw, 48px); text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
 .chooser-name { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.2; }
-.chooser-tag { margin: 0; color: var(--muted); }
-.chooser-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-4); margin-top: var(--sp-6); }
+.chooser-ask { margin: 0; color: var(--muted); }
+/* دو گزینهٔ هم‌ارز: هر کدام به جهتِ زبانِ خودش؛ روی پهنای گوشی زیرِ هم می‌آیند و هم‌بلندِ بلندترین می‌شوند */
+.chooser-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); grid-auto-rows: 1fr; gap: var(--sp-4); width: 100%; margin-top: var(--sp-6); text-align: start; }
+.chooser-option { display: grid; gap: var(--sp-2); align-content: start; padding: var(--sp-5); background: var(--wash); border: 1px solid var(--border-strong); border-radius: 12px; color: var(--text); text-decoration: none; transition: border-color 150ms ease-out, background-color 150ms ease-out; }
+.chooser-option:hover { border-color: var(--primary); background: var(--tint); }
+.chooser-lang { font-size: 22px; font-weight: 700; line-height: 1.5; }
+.chooser-tag { color: var(--muted); font-size: 15px; }
+.chooser-go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-block-start: var(--sp-2); color: var(--primary); font-size: 14.5px; font-weight: 700; }
+.chooser-go::after { content: "→"; font-weight: 400; }
+[dir="rtl"] .chooser-go::after { content: "←"; }
+/* فارسی در این صفحهٔ انگلیسی فونت خودش را از قاعدهٔ [lang="fa"] می‌گیرد. وزیرمتن در یک اندازه کوچک‌تر از فونتِ سیستمی به چشم می‌آید؛
+   مثل بقیهٔ سایت فاصلهٔ سطرها و اندازهٔ فارسی کمی بیشتر است تا دو گزینه هم‌قد به نظر برسند */
+.chooser-option[lang="fa"], .chooser-ask[lang="fa"] { line-height: 1.8; }
+.chooser-option[lang="fa"] .chooser-lang { font-size: 24px; }
+.chooser-option[lang="fa"] .chooser-tag { font-size: 16px; }
+.chooser-option[lang="fa"] .chooser-go { font-size: 15px; }
 
 /* فهرستِ صفحه: پیوندهای بلندِ لمسی */
 .toc { font-size: 14px; }
